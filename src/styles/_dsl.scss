@@ -1,0 +1,80 @@
+.cffm-dsl-editor {
+  .cffm-dsl-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.6rem;
+    height: 100%;
+    box-sizing: border-box;
+  }
+
+  .cffm-dsl-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    flex-wrap: wrap;
+
+    button {
+      width: auto;
+      flex: 0 0 auto;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.5rem;
+    }
+
+    select {
+      width: auto;
+      max-width: 12rem;
+    }
+
+    .cffm-dsl-spacer {
+      flex: 1;
+    }
+
+    .cffm-dsl-save {
+      background: var(--cffm-accent, #7b5cff);
+      color: #fff;
+      border: none;
+    }
+  }
+
+  .cffm-dsl-source {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 18rem;
+    resize: none;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.85rem;
+    line-height: 1.45;
+    tab-size: 2;
+    background: rgba(0, 0, 0, 0.25);
+  }
+
+  .cffm-dsl-issues {
+    flex: 0 0 auto;
+    max-height: 9rem;
+    overflow-y: auto;
+  }
+
+  .cffm-dsl-errors {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: #e08a8a;
+    font-size: 0.82rem;
+
+    li {
+      margin-bottom: 0.15rem;
+    }
+  }
+
+  .cffm-dsl-ok {
+    margin: 0;
+    color: #6fe08a;
+    font-size: 0.85rem;
+  }
+
+  .cffm-dsl-hint {
+    margin: 0;
+    opacity: 0.65;
+    font-size: 0.75rem;
+  }
+}

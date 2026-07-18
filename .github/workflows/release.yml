@@ -1,0 +1,71 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+      - "[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Stamp module.json with release info
+        id: vars
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          REPO="${GITHUB_REPOSITORY}"
+          MANIFEST="https://github.com/${REPO}/releases/latest/download/module.json"
+          DOWNLOAD="https://github.com/${REPO}/releases/download/${TAG}/module.zip"
+          URL="https://github.com/${REPO}"
+          jq \
+            --arg v "$VERSION" \
+            --arg m "$MANIFEST" \
+            --arg d "$DOWNLOAD" \
+            --arg u "$URL" \
+            '.version = $v | .manifest = $m | .download = $d | .url = $u' \
+            dist/module.json > dist/module.json.tmp
+          mv dist/module.json.tmp dist/module.json
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Stamped version $VERSION"
+          cat dist/module.json
+
+      - name: Package module.zip
+        run: |
+          cd dist
+          zip -r ../module.zip .
+          cd ..
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: v${{ steps.vars.outputs.version }}
+          tag_name: ${{ github.ref_name }}
+          draft: false
+          prerelease: false
+          fail_on_unmatched_files: true
+          files: |
+            dist/module.json
+            module.zip

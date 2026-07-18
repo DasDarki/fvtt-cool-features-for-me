@@ -1,0 +1,246 @@
+.cffm-flow-editor {
+  .cffm-flow-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 0.4rem;
+    box-sizing: border-box;
+  }
+
+  .cffm-flow-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .cffm-flow-palette,
+  .cffm-flow-playbar {
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+    flex-wrap: wrap;
+
+    button {
+      width: auto;
+      flex: 0 0 auto;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.5rem;
+      line-height: 1.4;
+    }
+  }
+
+  .cffm-play {
+    background: var(--cffm-accent);
+    color: #fff;
+    border: none;
+  }
+
+  .cffm-stop {
+    background: #b5372f;
+    color: #fff;
+    border: none;
+  }
+
+  .cffm-flow-canvas {
+    position: relative;
+    flex: 1 1 auto;
+    overflow: hidden;
+    border: 1px solid rgba(128, 128, 128, 0.4);
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.15);
+    background-image: radial-gradient(circle, rgba(128, 128, 128, 0.25) 1px, transparent 1px);
+    background-size: 24px 24px;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .cffm-flow-world {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    transform-origin: 0 0;
+  }
+
+  .cffm-flow-wires {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4000px;
+    height: 4000px;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  path.cffm-wire {
+    fill: none;
+    stroke: var(--cffm-accent);
+    stroke-width: 2.5px;
+    pointer-events: stroke;
+    cursor: pointer;
+  }
+
+  path.cffm-wire-temp {
+    stroke-dasharray: 5 4;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .cffm-flow-node {
+    position: absolute;
+    width: 220px;
+    background: var(--cffm-surface, #1b1b23);
+    color: var(--cffm-text, #f5f5fa);
+    border: 1px solid rgba(160, 160, 180, 0.4);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    user-select: none;
+  }
+
+  .cffm-flow-start .cffm-flow-node-header {
+    background: rgba(123, 92, 255, 0.35);
+  }
+
+  .cffm-flow-node-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 8px 8px 0 0;
+    background: rgba(128, 128, 128, 0.18);
+    cursor: grab;
+
+    .cffm-flow-node-title {
+      font-weight: 600;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cffm-flow-async {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+
+    .cffm-flow-remove {
+      width: 1.4rem;
+      height: 1.4rem;
+      padding: 0;
+      flex: 0 0 auto;
+      line-height: 1;
+    }
+  }
+
+  .cffm-flow-port {
+    position: absolute;
+    top: 19px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--cffm-accent);
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    cursor: crosshair;
+    z-index: 2;
+  }
+
+  .port-in {
+    left: -7px;
+  }
+
+  .port-out {
+    right: -7px;
+  }
+
+  .cffm-flow-node-body {
+    padding: 0.4rem 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+
+    .cffm-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+
+      label {
+        font-size: 0.7rem;
+        opacity: 0.85;
+      }
+
+      input,
+      select {
+        width: 100%;
+      }
+    }
+
+    .cffm-field-checkbox {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.35rem;
+
+      label {
+        order: 2;
+      }
+
+      input {
+        order: 1;
+        width: auto;
+      }
+    }
+  }
+
+  .cffm-flow-code {
+    flex: 0 0 auto;
+    width: 100%;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.78rem;
+    resize: vertical;
+  }
+}
+
+.cffm-flow-menu {
+  position: fixed;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 0.25rem;
+  background: var(--cffm-surface, #1b1b23);
+  color: var(--cffm-text, #f5f5fa);
+  border: 1px solid rgba(160, 160, 180, 0.5);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+
+  button {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: inherit;
+    padding: 0.3rem 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--cffm-accent, #7b5cff);
+      color: #fff;
+    }
+
+    i {
+      width: 1rem;
+      text-align: center;
+      margin-right: 0.3rem;
+    }
+  }
+}

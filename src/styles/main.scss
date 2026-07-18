@@ -1,0 +1,30 @@
+@use "editor";
+@use "flow";
+@use "cinematic";
+@use "puzzle";
+@use "cutscene";
+@use "dsl";
+@use "launcher";
+
+.cool-features-for-me {
+  --cffm-accent: #7b5cff;
+  --cffm-surface: #1b1b23;
+  --cffm-text: #f5f5fa;
+}
+
+.cffm-journal-launch {
+  display: flex;
+  gap: 0.2rem;
+  align-items: center;
+
+  .cffm-journal-launch-btn {
+    flex: 0 0 auto;
+    width: auto;
+    line-height: 1;
+    padding: 0 0.45rem;
+
+    i {
+      margin: 0;
+    }
+  }
+}

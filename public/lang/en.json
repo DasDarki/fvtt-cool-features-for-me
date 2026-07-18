@@ -1,0 +1,82 @@
+{
+  "cool-features-for-me": {
+    "settings": {
+      "feature": {
+        "sequencer": {
+          "name": "Enable Sequencer",
+          "hint": "Enables the sequencer API for chaining screen FX and sounds into cool effects."
+        },
+        "puzzle": {
+          "name": "Enable Puzzles",
+          "hint": "Enables the modular puzzle engine for building in-scene puzzles."
+        },
+        "cutscene": {
+          "name": "Enable Cutscenes",
+          "hint": "Enables the animated cutscene / visual-novel stage."
+        },
+        "dsl": {
+          "name": "Enable Script Editor",
+          "hint": "Enables the text language for authoring puzzles and sequences."
+        }
+      }
+    },
+    "features": {
+      "sequencer": {
+        "title": "Sequencer"
+      },
+      "puzzle": {
+        "title": "Puzzles"
+      },
+      "cutscene": {
+        "title": "Cutscenes"
+      },
+      "dsl": {
+        "title": "Script Editor"
+      }
+    },
+    "dslEditor": {
+      "title": "Script Editor"
+    },
+    "cutscene": {
+      "demo": "Play demo cutscene"
+    },
+    "cutsceneEditor": {
+      "title": "Cutscene Editor"
+    },
+    "editor": {
+      "title": "Sequencer Editor"
+    },
+    "flowEditor": {
+      "title": "Sequence Flow Editor"
+    },
+    "puzzlePanel": {
+      "title": "Puzzle"
+    },
+    "puzzleManager": {
+      "title": "Puzzles"
+    },
+    "puzzleControl": {
+      "title": "Puzzle Control Panel"
+    },
+    "puzzleEditor": {
+      "title": "Puzzle Editor"
+    },
+    "regionBehavior": {
+      "label": "Cool Feature: Puzzle Trigger"
+    },
+    "controls": {
+      "group": "Cool Features"
+    },
+    "keybindings": {
+      "openSequencerEditor": "Open Sequencer Editor",
+      "openFlowEditor": "Open Sequence Flow Editor",
+      "openPuzzleManager": "Open Puzzle Manager"
+    },
+    "launcher": {
+      "title": "Cool Features — Launcher",
+      "menuName": "Cool Features Tools",
+      "menuLabel": "Open Launcher",
+      "menuHint": "Open the Sequencer, Puzzle, Cutscene and Script editors."
+    }
+  }
+}

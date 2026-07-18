@@ -1,0 +1,172 @@
+.cffm-sequencer-editor {
+  .cffm-editor-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 0.5rem;
+    box-sizing: border-box;
+  }
+
+  .cffm-toolbar {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+
+    .cffm-step-type {
+      flex: 1;
+    }
+
+    button {
+      flex: 0 0 auto;
+      width: auto;
+    }
+
+    .cffm-play {
+      background: var(--cffm-accent);
+      color: #fff;
+      border: none;
+    }
+  }
+
+  .cffm-steps {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 4rem;
+  }
+
+  .cffm-empty {
+    opacity: 0.7;
+    text-align: center;
+    padding: 1.5rem 0.5rem;
+    font-style: italic;
+  }
+
+  .cffm-step {
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 6px;
+    background: rgba(128, 128, 128, 0.08);
+    padding: 0.5rem 0.6rem;
+  }
+
+  .cffm-step-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+
+    .cffm-step-title {
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .cffm-step-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+
+      .cffm-async {
+        display: flex;
+        align-items: center;
+        gap: 0.2rem;
+        font-size: 0.8rem;
+        white-space: nowrap;
+      }
+
+      button {
+        width: 1.7rem;
+        height: 1.7rem;
+        line-height: 1;
+        padding: 0;
+        flex: 0 0 auto;
+      }
+    }
+  }
+
+  .cffm-step-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 0.6rem;
+  }
+
+  .cffm-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+
+    label {
+      font-size: 0.75rem;
+      opacity: 0.85;
+    }
+
+    input,
+    select {
+      width: 100%;
+    }
+  }
+
+  .cffm-field-checkbox {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.4rem;
+
+    label {
+      order: 2;
+      font-size: 0.8rem;
+    }
+
+    input {
+      order: 1;
+      width: auto;
+    }
+  }
+
+  .cffm-code {
+    flex: 0 0 auto;
+
+    .cffm-code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.2rem;
+
+      label {
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      button {
+        width: auto;
+        flex: 0 0 auto;
+      }
+    }
+
+    .cffm-code-out {
+      width: 100%;
+      font-family: var(--font-mono, monospace);
+      font-size: 0.8rem;
+      resize: vertical;
+    }
+  }
+}
+
+.cffm-file {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+
+  input {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .cffm-file-browse {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 0 0.5rem;
+    line-height: 1.6;
+  }
+}

@@ -1,0 +1,22 @@
+.cffm-cinematic-bars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.cffm-cinematic-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  background: #000;
+}
+
+.cffm-cinematic-top {
+  top: 0;
+}
+
+.cffm-cinematic-bottom {
+  bottom: 0;
+}
