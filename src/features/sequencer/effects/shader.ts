@@ -203,22 +203,28 @@ float vnoise(float x) {
   float f = fract(x);
   return mix(hash(i), hash(i + 1.0), smoothstep(0.0, 1.0, f));
 }
+const int MELT_TAPS = 8;
 void main(void) {
   vec2 uv = vTextureCoord;
   float col = uv.x;
   float base = 0.5 + vnoise(col * 22.0) * 0.6;
   float sel = vnoise(col * 34.0 + 5.0);
   float finger = step(0.6, sel) * vnoise(col * 34.0) * 0.6;
-  float wob = vnoise(col * 22.0 + uTime * 0.7) * 0.03;
+  float wob = vnoise(col * 22.0 + uTime * 0.7) * 0.03 * uAlpha;
   float colDrip = uAlpha * (base + finger) * (0.6 + uDrip);
   float dripAmt = colDrip * (0.35 + uv.y * 0.9) + wob;
   float xwob = (vnoise(col * 70.0 + uTime * 0.5) - 0.5) * 0.012 * uAlpha;
   float srcY = uv.y - dripAmt;
-  if (srcY < 0.0) {
-    gl_FragColor = vec4(uColor, 1.0);
-  } else {
-    gl_FragColor = texture2D(uSampler, vec2(clamp(uv.x + xwob, 0.0, 1.0), srcY));
+  // Smear: average several taps from the pixel's own row up to its drip source,
+  // so the image visibly streaks/blurs downward instead of just relocating.
+  vec3 acc = vec3(0.0);
+  for (int i = 0; i < MELT_TAPS; i++) {
+    float f = float(i) / float(MELT_TAPS - 1);
+    float sy = mix(uv.y, srcY, f);
+    float sx = clamp(uv.x + xwob * f, 0.0, 1.0);
+    acc += sy < 0.0 ? uColor : texture2D(uSampler, vec2(sx, sy)).rgb;
   }
+  gl_FragColor = vec4(acc / float(MELT_TAPS), 1.0);
 }
 `;
 

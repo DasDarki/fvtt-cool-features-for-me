@@ -100,8 +100,9 @@ export const STEP_DEFS: Record<string, StepDef> = {
     icon: "fa-solid fa-water",
     method: "ripple",
     fields: [
-      { key: "amplitude", label: "Amplitude (px)", type: "number", default: 30, min: 0, step: 1 },
-      { key: "wavelength", label: "Wavelength (px)", type: "number", default: 60, min: 1, step: 1 },
+      { key: "amplitude", label: "Amplitude (0-1)", type: "number", default: 0.03, min: 0, max: 0.3, step: 0.005 },
+      { key: "wavelength", label: "Wavelength (0-1)", type: "number", default: 0.1, min: 0.01, max: 0.5, step: 0.01 },
+      { key: "speed", label: "Speed (0-1/frame)", type: "number", default: 1.2, min: 0.1, max: 3, step: 0.1 },
       { key: "duration", label: "Duration (ms)", type: "number", default: 1200, min: 0, step: 50 },
       { key: "centerX", label: "Center X (0-1)", type: "number", default: 0.5, min: 0, max: 1, step: 0.05 },
       { key: "centerY", label: "Center Y (0-1)", type: "number", default: 0.5, min: 0, max: 1, step: 0.05 },
