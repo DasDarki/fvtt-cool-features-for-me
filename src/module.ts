@@ -9,6 +9,7 @@ import { SequencerFeature } from "./features/sequencer";
 import { PuzzleFeature } from "./features/puzzle";
 import { CutsceneFeature } from "./features/cutscene";
 import { DslFeature } from "./features/dsl";
+import { TokenSpawnFeature } from "./features/token-spawn";
 import { CffmLauncher } from "./features/launcher/launcher-app";
 import type { CoolFxApi } from "./core/api";
 
@@ -17,6 +18,7 @@ registry.register(new SequencerFeature());
 registry.register(new PuzzleFeature());
 registry.register(new CutsceneFeature());
 registry.register(new DslFeature());
+registry.register(new TokenSpawnFeature());
 
 Hooks.once("init", () => {
   log.info("Initializing");

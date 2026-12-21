@@ -9,6 +9,7 @@ declare global {
   const ui: any;
   const Hooks: any;
   const PIXI: any;
+  const CONST: any;
   const foundry: any;
   const AudioHelper: any;
   const ChatMessage: any;

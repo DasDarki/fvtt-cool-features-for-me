@@ -17,6 +17,10 @@
         "dsl": {
           "name": "Enable Script Editor",
           "hint": "Enables the text language for authoring puzzles and sequences."
+        },
+        "tokenSpawn": {
+          "name": "Enable Token Spawning",
+          "hint": "Lets players create tokens of actors they own in front of their own token via window.cffm_createTokenInFrontOfMe(actorId). The GM client performs the creation."
         }
       }
     },
@@ -32,6 +36,9 @@
       },
       "dsl": {
         "title": "Script Editor"
+      },
+      "tokenSpawn": {
+        "title": "Token Spawning"
       }
     },
     "dslEditor": {
